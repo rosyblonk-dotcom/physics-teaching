@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电荷的相互作用 库仑定律 答案与设计意图</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+    color: #1f2937;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 18px;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 18px;
+    background: #fff;
+    padding: 14mm 15mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 16px;
+    margin: 14px 0 8px;
+    padding: 6px 10px;
+    background: #dbeafe;
+    border-left: 6px solid #1d4ed8;
+  }
+  h3 {
+    font-size: 14.5px;
+    margin: 12px 0 6px;
+    color: #111827;
+  }
+  p, li {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 6px 0 10px;
+  }
+  th, td {
+    border: 1px solid #9ca3af;
+    padding: 7px 8px;
+    vertical-align: top;
+    line-height: 1.65;
+  }
+  th {
+    background: #f3f4f6;
+  }
+  .answer {
+    background: #ecfdf5;
+    border-left: 5px solid #059669;
+    padding: 8px 10px;
+    margin: 6px 0;
+  }
+  .intent {
+    background: #fff7ed;
+    border-left: 5px solid #d97706;
+    padding: 8px 10px;
+    margin: 6px 0 12px;
+  }
+  .formula {
+    font-family: "Times New Roman", serif;
+    font-size: 15px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+    margin-left: 6px;
+  }
+  .basic { background: #059669; }
+  .middle { background: #d97706; }
+  .extend { background: #7c3aed; }
+  .footer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>《电荷的相互作用 库仑定律》答案与设计意图</h1>
+  <div class="subtitle">沪科版必修第三册 第九章第二节 · 教师用</div>
+
+  <h2>一、基础·必做 <span class="tag basic">全体必做</span></h2>
+
+  <h3>任务1 唤醒已有认识</h3>
+  <div class="answer">
+    <b>参考答案：</b>开放题。预期学生写出“电荷量大小”“距离远近”“带电体的形状大小”“周围有没有其他电荷”等。不要求判断对错。
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>暴露前概念与迷思概念。学生常见迷思包括“电荷量越大，力一定越大”（忽视距离）、“距离越近，力一定越大”（忽视电荷量），以及把“带电体形状、大小”误当作独立因素而不理解其可被忽略的条件。本任务为课堂定性探究和“点电荷”模型建立做认知准备。
+  </div>
+
+  <h3>任务2 核心概念辨析：点电荷</h3>
+  <div class="answer">
+    <table>
+      <tr><th style="width:8%;">判断</th><th style="width:10%;">答案</th><th>理由</th></tr>
+      <tr><td>①</td><td>×</td><td>体积很小的带电体，若与另一带电体的距离并不远大于自身大小，仍不能看作点电荷。点电荷的判据是“距离与自身线度的比值”，而非体积的绝对大小。</td></tr>
+      <tr><td>②</td><td>×</td><td>球形带电体只有在球心间距离远大于球半径时才能视为点电荷。若两球靠近，电荷分布会因相互感应而改变，不能简单等效为球心处的点电荷。</td></tr>
+      <tr><td>③</td><td>×</td><td>只要距离足够大，体积很大的带电体也可以看作点电荷。判据仍然是“距离远大于自身线度”。</td></tr>
+      <tr><td>④</td><td>√</td><td>点电荷与力学中的质点类似，是忽略形状、大小和电荷分布细节的理想化模型。</td></tr>
+    </table>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>针对“点电荷就是体积小的带电体”“球形带电体一定可视为点电荷”等高频迷思，用判断+说理的方式迫使学生关注“距离远大于自身线度”这一相对判据，强化理想化模型意识，落实教学重点“点电荷概念”。
+  </div>
+
+  <h3>任务3 库仑定律的表述与公式</h3>
+  <div class="answer">
+    <p>（1）点电荷；电荷量的乘积；距离的二次方；它们的连线。</p>
+    <p>（2）<span class="formula">F = kq₁q₂/r²</span>；静电力常量；<span class="formula">9.0×10⁹</span>。</p>
+    <p>（3）①真空中；②点电荷。</p>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>引导学生通过阅读教材完成核心知识的第一次结构化提取，落实库仑定律的表述、公式、常量与适用条件，为课堂例题和比例计算奠定基础。填空式设计降低基础薄弱学生的启动难度。
+  </div>
+
+  <h2>二、进阶·选做 <span class="tag middle">自主选做</span></h2>
+
+  <h3>任务4 适用条件再辨析</h3>
+  <div class="answer">
+    <p><b>答案：C。</b></p>
+    <p>A错在“相距很近”与“大小远小于距离”本身矛盾——相距很近时，大小不可能远小于距离。B错在空气中近似适用，并非“只有在真空中才能用”。D错在两带电金属球相距很近时，电荷分布因相互感应而不再均匀，不能直接用“球心距离”代入公式。</p>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>集中诊断“把带电球体不加条件地等同于点电荷”“库仑定律只适用于真空”等迷思。选项D直指学生最普遍的误区：忽视导体电荷可移动、可重新分布。该题服务教学难点“库仑定律适用条件的准确理解”。
+  </div>
+
+  <h3>任务5 库仑扭秤实验中的科学方法</h3>
+  <div class="answer">
+    <p><b>答案：</b>微小量放大（或“放大”）；控制变量。</p>
+    <p>扭秤通过悬丝扭转角度将难以直接测量的微小静电力转化为可观测的转角，是“微小量放大”的典型应用；分别固定电荷量研究距离、固定距离研究电荷量，是控制变量法。</p>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>把物理学史与科学方法显性化，避免学生只记结论不知方法。同时为课堂讨论“库仑是如何测出微小静电力”提供预习支架，渗透科学探究素养。
+  </div>
+
+  <h3>任务6 从“定性”到“定量”</h3>
+  <div class="answer">
+    <p><b>答案：</b>原来的 <span class="formula">1/4</span>；原来的 <span class="formula">6</span> 倍。</p>
+    <p>由 <span class="formula">F ∝ 1/r²</span>，<span class="formula">r → 2r</span>，<span class="formula">F → F/4</span>；由 <span class="formula">F ∝ q₁q₂</span>，<span class="formula">q₁ → 3q₁</span>，<span class="formula">q₂ → 2q₂</span>，<span class="formula">F → 6F</span>。</p>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>用简单比例推理训练“平方反比”和“乘积正比”的定量直觉，为课堂较复杂计算做铺垫。难度适中，属中等生应能独立完成的内容。
+  </div>
+
+  <h2>三、挑战·思考 <span class="tag extend">选做·不要求全员</span></h2>
+
+  <h3>任务7 带电体能否直接套用库仑定律？</h3>
+  <div class="answer">
+    <table>
+      <tr>
+        <th style="width:42%;">情境</th>
+        <th style="width:14%;">答案</th>
+        <th>理由</th>
+      </tr>
+      <tr>
+        <td>① 两个半径 1 cm 的均匀带电绝缘小球，电荷分布固定均匀，球心相距 1.0 m</td>
+        <td>可以</td>
+        <td>球半径 1 cm，球心距 1.0 m，满足 <span class="formula">r ≫ R</span>；且绝缘球电荷分布固定均匀，可视为点电荷。</td>
+      </tr>
+      <tr>
+        <td>② 两个半径 10 cm 的金属小球，电荷量已知，球心相距 25 cm</td>
+        <td>不可以</td>
+        <td>球心距 25 cm 与半径 10 cm 相比不满足 <span class="formula">r ≫ R</span>；更关键的是金属导体上的电荷会因相互感应而重新分布，不能把电荷量简单集中于球心代入公式。</td>
+      </tr>
+      <tr>
+        <td>③ 两个点电荷相距 1.0 m，置于空气中</td>
+        <td>近似可以</td>
+        <td>空气的介电性质与真空非常接近，库仑定律在空气中近似成立；严格表述中库仑定律适用于真空中两个静止点电荷。</td>
+      </tr>
+    </table>
+    <p><b>追问答案：</b>结论改变，可近似直接套用。球心距 10 m 远大于球半径 10 cm，满足 <span class="formula">r ≫ R</span>，感应引起的电荷分布影响很小，两金属球可近似视为点电荷；但严格计算仍应考虑电荷分布。</p>
+  </div>
+  <div class="intent">
+    <b>设计意图：</b>
+    1. 针对“体积小就是点电荷”的迷思：情境①用 <span class="formula">r/R=100</span> 强化“点电荷判据是距离远大于自身线度”，不是体积绝对小。<br>
+    2. 针对“带电球体都能用球心距”的迷思：情境②直指导体球靠近时电荷重新分布，这是本节课普遍理解难点。<br>
+    3. 针对“库仑定律只能在真空中使用”的迷思：情境③明确空气中近似成立，纠正绝对化理解。<br>
+    4. 追问防止绝对化：避免学生形成“金属球永远不能视为点电荷”的新迷思，强调条件变化后结论可变。<br>
+    5. 挑战层说理：不要求全员完成，但要求用“距离与线度比值＋电荷是否自由移动”说理，服务教学难点突破。
+  </div>
+
+  <h2>预习自评与疑问</h2>
+  <div class="intent">
+    <b>设计意图：</b>通过自评表让学生自我监控预习达标情况，教师可快速收集“尚不理解”项目，用于课堂精准调整。要求学生至少写1条疑问，促进“带着问题进课堂”，提高听课目的性。
+  </div>
+
+  <div class="footer">—— 答案与设计意图结束 ——</div>
+</div>
+</body>
+</html>
