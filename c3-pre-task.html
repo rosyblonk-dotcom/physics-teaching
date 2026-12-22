@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课前预习任务单：带电粒子在电场中的运动（第2课时）</title>
+<style>
+  :root{--main:#1f4e79;--light:#eaf2fb;--line:#b7cde6;--accent:#d97706;}
+  *{box-sizing:border-box;}
+  body{margin:0;padding:18px;background:#f4f7fb;color:#1f2937;
+       font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.7;}
+  .page{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--line);
+        border-radius:10px;padding:24px 28px 30px;box-shadow:0 4px 16px rgba(31,78,121,.08);}
+  header{text-align:center;border-bottom:3px double var(--main);padding-bottom:12px;margin-bottom:14px;}
+  header h1{margin:0 0 6px;font-size:23px;color:var(--main);letter-spacing:1px;}
+  header .sub{font-size:14px;color:#4b5563;}
+  .info{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;background:var(--light);
+        border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 14px;}
+  h2{font-size:17px;color:var(--main);margin:18px 0 8px;padding-left:9px;border-left:6px solid var(--main);}
+  h3{font-size:15px;color:#0f3d63;margin:10px 0 5px;}
+  .task{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:10px 0;background:#fff;}
+  .tag{display:inline-block;font-size:12px;color:#fff;background:var(--main);
+       border-radius:999px;padding:2px 9px;margin-left:7px;vertical-align:middle;}
+  .tag.core{background:#0e7490;}
+  .tag.optional{background:var(--accent);}
+  .tip{font-size:13px;color:#6b7280;background:#fff8e6;border-left:4px solid #f59e0b;
+       padding:5px 9px;margin:7px 0;}
+  .question{margin:7px 0;padding:7px 9px;background:#f9fbff;border:1px dashed #c7d7ea;border-radius:6px;}
+  .blank{display:inline-block;min-width:75px;border-bottom:1px solid #374151;height:1.15em;}
+  .blank.long{min-width:150px;}
+  .box{border:1px solid #9ca3af;border-radius:6px;min-height:90px;padding:7px;margin:7px 0;background:#fff;}
+  .box.small{min-height:60px;}
+  table{width:100%;border-collapse:collapse;margin:7px 0 10px;font-size:14px;}
+  th,td{border:1px solid #9db4cc;padding:6px 7px;vertical-align:middle;text-align:center;}
+  th{background:var(--light);color:#123b5d;}
+  td.left{text-align:left;}
+  .check{display:inline-block;width:13px;height:13px;border:1px solid #374151;margin-right:5px;vertical-align:-2px;}
+  .self{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:#fbfdff;margin:10px 0;}
+  .formula{font-family:"Times New Roman",Cambria,serif;font-size:16px;white-space:nowrap;}
+  details.answer{margin-top:22px;border:2px solid var(--main);border-radius:10px;padding:9px 13px;background:#f8fbff;}
+  details.answer summary{cursor:pointer;font-weight:700;color:var(--main);font-size:16px;padding:3px 0;}
+  details.answer h3{color:var(--main);border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .answer-note{color:#6b7280;font-size:13px;}
+  .figure-wrap{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;margin:8px 0 10px;overflow-x:auto;}
+  .figure-wrap svg{display:block;width:100%;height:auto;min-width:620px;}
+  .fig-caption{text-align:center;font-size:13px;color:#4b5563;margin:3px 0 1px;}
+  .footer{margin-top:16px;font-size:13px;color:#6b7280;text-align:right;}
+  svg text{font-family:"Microsoft YaHei",Arial,sans-serif;font-size:14px;fill:#1f2937;}
+  svg .axis{stroke:#111827;stroke-width:1.5;fill:none;}
+  svg .plate{stroke:#111827;stroke-width:3;fill:#dbeafe;}
+  svg .dash{stroke:#6b7280;stroke-width:1.2;stroke-dasharray:6 5;fill:none;}
+  svg .traj{stroke:#c0392b;stroke-width:2.5;fill:none;marker-end:url(#arrowRed);}
+  svg .vec{stroke:#111827;stroke-width:1.5;fill:none;marker-end:url(#arrowBlack);}
+  svg .small-text{font-size:13px;fill:#4b5563;}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;border:none;padding:10mm 12mm;max-width:none}
+    details.answer{break-before:page}.figure-wrap{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>学生课前预习任务单</h1>
+  <div class="sub">
+    沪科版 高中物理 必修第三册 · 第九章 第五节《带电粒子在电场中的运动》第2课时<br>
+    主题：带电粒子在匀强电场中的偏转——类平抛运动与示波管原理
+  </div>
+</header>
+
+<div class="info">
+  <span>班级：____________</span>
+  <span>姓名：____________</span>
+  <span>学号：____________</span>
+  <span>预习日期：____月____日</span>
+  <span>建议用时：25～30分钟</span>
+</div>
+
+<section class="task">
+  <h2>一、任务一：基础回顾与迷思自测 <span class="tag">基础·必做</span></h2>
+
+  <h3>1. 基础填空</h3>
+  <div class="question">
+    （1）带电粒子在匀强电场中受到的电场力 <span class="formula">F=</span><span class="blank"></span>；加速度 <span class="formula">a=</span><span class="blank long"></span>（用 q、E、m 或 q、U、d、m 表示）。
+  </div>
+  <div class="question">
+    （2）粒子以初速度 <span class="formula">v₀</span> 垂直于电场方向进入偏转电场：沿初速度方向做 <span class="blank"></span> 运动，时间 <span class="formula">t=</span><span class="blank"></span>；沿电场方向做 <span class="blank long"></span> 运动，偏转位移 <span class="formula">y=</span><span class="blank long"></span>，偏转角正切 <span class="formula">tanθ=</span><span class="blank long"></span>。
+  </div>
+
+  <h3>2. 迷思概念判断（正确打“√”，错误打“×”）</h3>
+  <table>
+    <tr><th style="width:78%;">判断内容</th><th>判断</th></tr>
+    <tr><td class="left">A. 带电粒子垂直进入匀强电场后，一定做匀速圆周运动。</td><td>（　　）</td></tr>
+    <tr><td class="left">B. 带电粒子在偏转电场中，沿初速度方向的速度保持不变。</td><td>（　　）</td></tr>
+    <tr><td class="left">C. 偏转位移 y 只与粒子的比荷 q/m 有关，与加速电压无关。</td><td>（　　）</td></tr>
+    <tr><td class="left">D. 带电小球在电场中运动时，一定可以忽略重力。</td><td>（　　）</td></tr>
+  </table>
+
+  <h3>3. 简单计算</h3>
+  <div class="question">
+    电子（电荷量大小为 e、质量为 m）以初速度 <span class="formula">v₀</span> 沿两平行板中线垂直于电场方向进入偏转电场。板长 L，板间距 d，偏转电压 U，不计重力。求：
+    （1）加速度大小；（2）运动时间；（3）偏转位移 y；（4）速度偏转角正切 tanθ。
+    <div class="box small">解：</div>
+  </div>
+</section>
+
+<section class="task">
+  <h2>二、任务二：偏转建模与“加速＋偏转”组合场 <span class="tag core">中等·核心</span></h2>
+
+  <div class="tip">
+    条件：匀强电场；粒子沿两板中线垂直于电场方向进入；板长 L、板间距 d、偏转电压 U；不计重力、忽略边缘效应、非相对论。公式中 q 取电荷量大小；负电荷偏转方向与正电荷相反，大小关系不变。
+  </div>
+
+  <div class="figure-wrap">
+    <svg viewBox="0 0 680 270" role="img" aria-label="带电粒子在平行板偏转电场中的运动示意图">
+      <defs>
+        <marker id="arrowBlack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#111827"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+        </marker>
+      </defs>
+
+      <text x="340" y="24" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#1f4e79;">带电粒子在匀强偏转电场中的运动</text>
+      <rect x="190" y="70" width="300" height="10" class="plate"/>
+      <rect x="190" y="190" width="300" height="10" class="plate"/>
+      <text x="500" y="80" class="small-text">上极板</text>
+      <text x="500" y="200" class="small-text">下极板</text>
+      <line x1="70" y1="135" x2="520" y2="135" class="dash"/>
+      <text x="525" y="140" class="small-text">中线</text>
+      <line x1="80" y1="135" x2="178" y2="135" class="vec"/>
+      <text x="88" y="124" class="small-text">v₀</text>
+      <path d="M180 135 Q300 135 440 170" class="traj"/>
+      <line x1="440" y1="170" x2="440" y2="135" class="dash"/>
+      <text x="448" y="160" class="small-text">y</text>
+      <line x1="190" y1="225" x2="490" y2="225" class="axis" marker-start="url(#arrowBlack)" marker-end="url(#arrowBlack)"/>
+      <text x="336" y="245" class="small-text">板长 L</text>
+      <line x1="170" y1="80" x2="170" y2="190" class="axis" marker-start="url(#arrowBlack)" marker-end="url(#arrowBlack)"/>
+      <text x="138" y="140" class="small-text">d</text>
+      <text x="300" y="108" text-anchor="middle" class="small-text">偏转电压 U</text>
+    </svg>
+  </div>
+  <div class="fig-caption">图1 偏转电场建模：沿中线进入，分解为“匀速直线＋初速为零的匀加速直线”</div>
+
+  <h3>1. 运动分解（填表）</h3>
+  <table>
+    <tr><th style="width:24%;">方向</th><th style="width:26%;">运动性质</th><th style="width:25%;">速度关系</th><th style="width:25%;">位移关系</th></tr>
+    <tr><td>沿初速度方向</td><td></td><td></td><td></td></tr>
+    <tr><td>沿电场方向</td><td></td><td></td><td></td></tr>
+    <tr><td>合运动</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h3>2. “加速＋偏转”组合场推导</h3>
+  <div class="question">
+    粒子由静止经加速电压 <span class="formula">U₀</span> 加速后，沿中线垂直进入偏转电压为 U、板长 L、板间距 d 的偏转电场。不计重力。
+    <br>（1）求进入偏转电场时的速度平方 <span class="formula">v₀²</span>；
+    <br>（2）推导偏转位移 y 与 <span class="formula">U、U₀、L、d</span> 的关系；
+    <br>（3）推导偏转角正切 tanθ，并说明 y、tanθ 是否与粒子的比荷 q/m 有关。
+    <div class="box">推导：</div>
+  </div>
+
+  <h3>3. 条件辨析（填表）</h3>
+  <table>
+    <tr><th style="width:52%;">进入偏转电场的条件</th><th style="width:24%;">y 与 q/m 的关系</th><th style="width:24%;">结论</th></tr>
+    <tr><td class="left">以相同初速度 <span class="formula">v₀</span> 垂直进入同一偏转电场</td><td>y ∝ <span class="formula">|q|/m</span></td><td>与比荷有关</td></tr>
+    <tr><td class="left">经同一加速电压 <span class="formula">U₀</span> 由静止加速后进入</td><td></td><td></td></tr>
+  </table>
+</section>
+
+<section class="task">
+  <h2>三、任务三：示波管原理与偏转控制 <span class="tag">中等·建议</span></h2>
+  <div class="question">
+    （1）示波管中，电子枪的作用是 <span class="blank long"></span>；偏转电极的作用是 <span class="blank long"></span>；荧光屏的作用是 <span class="blank long"></span>。
+  </div>
+  <div class="question">
+    （2）由 <span class="formula">y=UL²/(4dU₀)</span> 判断：偏转电压增大为原来的 2 倍，y 变为原来的 <span class="blank"></span> 倍；板长增大为原来的 2 倍，y 变为原来的 <span class="blank"></span> 倍；板间距增大为原来的 2 倍，y 变为原来的 <span class="blank"></span> 倍；加速电压增大为原来的 2 倍，y 变为原来的 <span class="blank"></span> 倍。
+  </div>
+</section>
+
+<section class="task">
+  <h2>四、任务四：挑战延伸——临界与灵敏度 <span class="tag optional">拓展·选做</span></h2>
+  <div class="question">
+    （1）粒子沿中线进入偏转电场，恰好从极板边缘飞出时，偏转位移 <span class="formula">y=</span><span class="blank"></span>。若粒子经加速电压 <span class="formula">U₀</span> 加速后进入，求允许的最大偏转电压 <span class="formula">U_max</span>。
+    <div class="box small">推导：</div>
+  </div>
+  <div class="question">
+    （2）偏转灵敏度定义为 <span class="formula">y/U</span>。在“加速＋偏转”组合场中，<span class="formula">y/U=</span><span class="blank long"></span>。要提高灵敏度，可采取哪些措施？受哪些实际限制？
+    <div class="box small"></div>
+  </div>
+</section>
+
+<section class="self">
+  <h2>五、预习自评与疑问</h2>
+  <p>
+    <span class="check"></span>我能把偏转运动分解为匀速直线运动和匀加速直线运动。<br>
+    <span class="check"></span>我能写出 y、tanθ 的表达式，并区分“相同初速度”和“同一加速电压”两种条件。<br>
+    <span class="check"></span>我能用示波管偏转电极解释亮斑位置变化。
+  </p>
+  <p><b>我的疑问（至少写1条）：</b></p>
+  <div class="box small"></div>
+</section>
+
+<details class="answer">
+  <summary>参考答案（先独立完成，再展开自评）</summary>
+  <p class="answer-note">说明：公式中 q 均取电荷量大小 |q|；负电荷偏转方向与正电荷相反，大小关系不变。适用条件：匀强电场、沿中线垂直进入、不计重力、忽略边缘效应、非相对论。</p>
+
+  <h3>任务一参考答案</h3>
+  <p><b>1. 填空</b></p>
+  <p>（1）<span class="formula">F=qE</span>；<span class="formula">a=qE/m=qU/(md)</span>。</p>
+  <p>（2）匀速直线；<span class="formula">t=L/v₀</span>；初速度为零的匀加速直线；<span class="formula">y=|q|UL²/(2mdv₀²)</span>；<span class="formula">tanθ=|q|UL/(mdv₀²)</span>。</p>
+
+  <p><b>2. 判断</b></p>
+  <p>A×；B√；C×；D×。</p>
+  <p>简析：A 中粒子做类平抛运动，不是圆周运动；C 中若以相同初速度进入，y 与 q/m 有关，若经同一加速电压加速后进入则与 q/m 无关；D 中带电小球是否忽略重力要视具体条件而定。</p>
+
+  <p><b>3. 计算</b></p>
+  <p>（1）<span class="formula">a=eU/(md)</span>。</p>
+  <p>（2）<span class="formula">t=L/v₀</span>。</p>
+  <p>（3）<span class="formula">y=1/2at²=eUL²/(2mdv₀²)</span>。</p>
+  <p>（4）<span class="formula">tanθ=at/v₀=eUL/(mdv₀²)</span>。</p>
+
+  <h3>任务二参考答案</h3>
+  <p><b>1. 运动分解表</b></p>
+  <table>
+    <tr><th>方向</th><th>运动性质</th><th>速度关系</th><th>位移关系</th></tr>
+    <tr><td>沿初速度方向</td><td>匀速直线运动</td><td><span class="formula">v_x=v₀</span></td><td><span class="formula">x=v₀t</span>，<span class="formula">t=L/v₀</span></td></tr>
+    <tr><td>沿电场方向</td><td>初速度为零的匀加速直线运动</td><td><span class="formula">v_y=at</span></td><td><span class="formula">y=1/2at²</span></td></tr>
+    <tr><td>合运动</td><td>类平抛运动（抛物线轨迹）</td><td><span class="formula">tanθ=v_y/v₀=at/v₀</span></td><td><span class="formula">y=|q|UL²/(2mdv₀²)</span></td></tr>
+  </table>
+
+  <p><b>2. 组合场推导</b></p>
+  <p>（1）加速过程：<span class="formula">|q|U₀=1/2mv₀²</span>，得 <span class="formula">v₀²=2|q|U₀/m</span>。</p>
+  <p>（2）偏转位移：<span class="formula">y=|q|UL²/(2mdv₀²)</span>。代入 <span class="formula">v₀²</span> 得 <span class="formula">y=UL²/(4dU₀)</span>。</p>
+  <p>（3）偏转角正切：<span class="formula">tanθ=|q|UL/(mdv₀²)</span>。代入得 <span class="formula">tanθ=UL/(2dU₀)</span>。在忽略重力、非相对论、同一加速电压和偏转电压条件下，y、tanθ 均与粒子的比荷 q/m 无关。</p>
+
+  <p><b>3. 条件辨析</b></p>
+  <p>经同一加速电压 <span class="formula">U₀</span> 由静止加速后进入：<span class="formula">y=UL²/(4dU₀)</span>，与 q/m 无关；结论：与比荷无关。</p>
+
+  <h3>任务三参考答案</h3>
+  <p>（1）电子枪：加速并形成细电子束；偏转电极：使电子束在水平、竖直方向发生偏转；荧光屏：把电子束轰击的位置显示为亮斑。</p>
+  <p>（2）2；4；1/2；1/2。</p>
+  <p>简析：由 <span class="formula">y=UL²/(4dU₀)</span> 可知，<span class="formula">y∝U、y∝L²、y∝1/d、y∝1/U₀</span>。</p>
+
+  <h3>任务四参考答案</h3>
+  <p>（1）恰好从极板边缘飞出时 <span class="formula">y=d/2</span>。由 <span class="formula">y=UL²/(4dU₀)=d/2</span>，得 <span class="formula">U_max=2d²U₀/L²</span>。</p>
+  <p>（2）<span class="formula">y/U=L²/(4dU₀)</span>。提高灵敏度可增大板长 L、减小板间距 d、减小加速电压 <span class="formula">U₀</span>；实际受限于极板长度、极板间距过小易碰板、边缘效应、电子束散焦、加速电压过低使亮斑变暗等。</p>
+</details>
+
+<div class="footer">
+  预习任务单 · 沪科版必修第三册第九章第五节第2课时 · 带电粒子在匀强电场中的偏转
+</div>
+
+</div>
+</body>
+</html>
