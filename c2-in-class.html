@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《电场力 电场强度》第一课时 课中分层提问设计</title>
+<style>
+  :root{
+    --main:#1f4e79;
+    --light:#eaf2f8;
+    --line:#9fb6c9;
+    --accent:#c0392b;
+    --b1:#1f4e79;   /* 基础巩固 */
+    --b2:#b9770e;   /* 理解应用 */
+    --b3:#7d3c98;   /* 探究拓展 */
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","SimSun",sans-serif;
+    line-height:1.75;
+    color:#222;
+    margin:0;
+    background:#f5f7fa;
+  }
+  .page{
+    max-width:1000px;
+    margin:18px auto;
+    background:#fff;
+    padding:28px 34px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+  h1{
+    text-align:center;
+    color:var(--main);
+    font-size:23px;
+    margin:0 0 6px;
+    letter-spacing:1px;
+  }
+  .subtitle{
+    text-align:center;
+    color:#555;
+    font-size:14px;
+    margin-bottom:16px;
+  }
+  .box{
+    background:var(--light);
+    border-left:4px solid var(--main);
+    padding:10px 14px;
+    margin:12px 0;
+    font-size:14px;
+  }
+  .box strong{color:var(--main);}
+  h2{
+    font-size:17px;
+    color:var(--main);
+    border-bottom:1px solid var(--line);
+    padding-bottom:4px;
+    margin:22px 0 10px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:10px 0 6px;
+    font-size:14px;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:9px 10px;
+    vertical-align:top;
+  }
+  th{
+    background:var(--light);
+    color:var(--main);
+    text-align:center;
+    font-weight:bold;
+  }
+  /* 列宽 */
+  col.c1{width:11%;}
+  col.c2{width:17%;}
+  col.c3{width:42%;}
+  col.c4{width:30%;}
+
+  /* 层次标签 */
+  .tag{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:bold;
+    color:#fff;
+    letter-spacing:1px;
+  }
+  .t1{background:var(--b1);}
+  .t2{background:var(--b2);}
+  .t3{background:var(--b3);}
+  .lv1{background:#eaf2f8;}
+  .lv2{background:#fdf6e7;}
+  .lv3{background:#f6eef9;}
+
+  .q{font-weight:bold;color:#2c3e50;display:block;margin-bottom:4px;}
+  .follow{
+    display:block;
+    margin-top:6px;
+    padding:5px 8px;
+    background:#fcfcfc;
+    border-left:3px solid var(--line);
+    font-size:13px;
+    color:#444;
+  }
+  .follow b{color:var(--accent);}
+  .stu{font-size:13.5px;color:#333;}
+  .stu .cond{
+    display:block;
+    margin-top:6px;
+    font-size:12.5px;
+    color:#666;
+  }
+  .intent{font-size:13.5px;color:#333;}
+  .intent .exp{
+    display:block;
+    margin-top:6px;
+    font-size:12.5px;
+    color:#2e8b57;
+  }
+  ol,ul{padding-left:20px;margin:4px 0;}
+  li{margin:3px 0;}
+  .tip{
+    border:1px dashed var(--line);
+    background:#fcfcfc;
+    padding:10px 14px;
+    margin-top:16px;
+    font-size:13.5px;
+  }
+  .tip strong{color:var(--main);}
+  .print-tip{
+    text-align:center;
+    font-size:12px;
+    color:#888;
+    margin-top:10px;
+  }
+  @media print{
+    body{background:#fff;}
+    .page{
+      box-shadow:none;margin:0;max-width:none;
+      padding:14mm 16mm;
+    }
+    .print-tip{display:none;}
+    table{font-size:12.5px;}
+    tr{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>《电场力 电场强度》第一课时 课中分层提问设计</h1>
+  <div class="subtitle">沪科版高中物理必修第三册·第九章 静电场·第三节（配套课前预习任务单使用）</div>
+
+  <div class="box">
+    <strong>分层依据：</strong>以学生课前预习任务单的完成情况为依据，<strong>“答得不同的同学问不同的问题”</strong>——<br>
+    ① 任务一空白较多、判断错误≥2 题、未写疑问记录 → <strong>基础巩固层</strong>；<br>
+    ② 任务一基本完成、任务二完成一半左右 → <strong>理解应用层</strong>；<br>
+    ③ 任务一全对、任务二完成、尝试或完成任三 → <strong>探究拓展层</strong>。<br>
+    <strong>使用方式：</strong>同一层次内的问题可按顺序追问，也可随机抽取；每层问题答完后，用一句“跨层追问”把本层结论抛给全班，避免分层变成分组隔断。
+  </div>
+
+  <h2>课中分层提问表</h2>
+
+  <table>
+    <colgroup>
+      <col class="c1"><col class="c2"><col class="c3"><col class="c4">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>层次</th>
+        <th>适用学生</th>
+        <th>课中问题</th>
+        <th>设计意图</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ================= 基础巩固 ================= -->
+      <tr class="lv1">
+        <td rowspan="3" style="text-align:center;vertical-align:middle;">
+          <span class="tag t1">基础巩固</span>
+        </td>
+        <td rowspan="3" class="stu">
+          预习任务单<strong>完成度低</strong>的同学：任务一有空缺，判断题错 2 题及以上，疑问记录未填或只写“不会”。
+          <span class="cond">提问方式：先给 30 秒看教材相应段落再回答，允许照着任务单说。</span>
+        </td>
+        <td>
+          <span class="q">1. 两个电荷没有接触，为什么能发生相互作用？请用“场”的观点说一说。</span>
+          <span class="follow"><b>追问：</b>相对观察者静止的电荷产生的电场叫什么？电荷间的相互作用靠什么传递？</span>
+        </td>
+        <td class="intent">
+          建立“电场是一种物质”的观念，落实电场、静电场、电场力三个基本概念，为后续用场强描述电场作铺垫。
+          <span class="exp">预期：电荷周围存在电场；电场是客观存在的物质；静止电荷的电场叫静电场；作用通过电场传递。</span>
+        </td>
+      </tr>
+      <tr class="lv1">
+        <td>
+          <span class="q">2. 公式 E = F/q 中，如果把试探电荷 q 增大为原来的 2 倍，F 会怎样变？E 变不变？为什么？</span>
+          <span class="follow"><b>追问：</b>那么“E 与 F 成正比、与 q 成反比”这句话错在哪里？</span>
+        </td>
+        <td class="intent">
+          针对任务一第 5 题第一小问的高频错答，用“变 q 看 F、再看 E”的操作性追问，让学生自己发现 E 由电场本身决定，是比值定义。
+          <span class="exp">预期：F 变为 2 倍；E 不变；E 由电场本身决定，与试探电荷无关。</span>
+        </td>
+      </tr>
+      <tr class="lv1">
+        <td>
+          <span class="q">3. 请你说一说（或上黑板画一画）正点电荷周围的电场线：箭头朝哪？离电荷越近，电场线越密还是越疏？说明什么？</span>
+          <span class="follow"><b>追问：</b>负点电荷周围的电场线箭头方向又怎样？</span>
+        </td>
+        <td class="intent">
+          落实电场线的模型意义：假想曲线、切线表方向、疏密表强弱；同时纠正“电场线是真实存在的曲线”的迷思。
+          <span class="exp">预期：正电荷向外辐射、负电荷向内汇聚；越近越密，场强越强。</span>
+        </td>
+      </tr>
+
+      <!-- ================= 理解应用 ================= -->
+      <tr class="lv2">
+        <td rowspan="3" style="text-align:center;vertical-align:middle;">
+          <span class="tag t2">理解应用</span>
+        </td>
+        <td rowspan="3" class="stu">
+          预习任务单<strong>完成度中等</strong>的同学：任务一基本正确，任务二完成一半左右，疑问记录有具体问题。
+          <span class="cond">提问方式：要求写出计算过程，口述方向判断依据，再接受一次变式。</span>
+        </td>
+        <td>
+          <span class="q">4. 在电场中某点放入 q = 2.0×10⁻⁸ C 的正试探电荷，受电场力 F = 4.0×10⁻⁴ N、方向向右。求该点场强大小和方向；换成 q′ = −1.0×10⁻⁸ C 后，场强变不变？q′ 受力大小和方向如何？</span>
+          <span class="follow"><b>变式追问：</b>若换成 +4.0×10⁻⁸ C 的电荷，场强和电场力又各是多少？</span>
+        </td>
+        <td class="intent">
+          检验“场强由电场本身决定”与 F = qE 的联合运用，重点辨析负电荷受力方向与场强方向相反。
+          <span class="exp">预期：E = 2.0×10⁴ N/C，方向向右；换电荷后 E 不变；F′ = 2.0×10⁻⁴ N，方向向左；变式：F = 8.0×10⁻⁴ N，方向向右。</span>
+        </td>
+      </tr>
+      <tr class="lv2">
+        <td>
+          <span class="q">5. 真空中点电荷 Q = +4.0×10⁻⁸ C，求距其 r = 0.20 m 处 P 点的场强大小和方向。若 Q 换成 −4.0×10⁻⁸ C？若距离 r 变为 0.40 m？</span>
+          <span class="follow"><b>追问：</b>这条公式为什么不能用来求任意电场的场强？</span>
+        </td>
+        <td class="intent">
+          强化 E = kQ/r² 的适用条件（真空中静止点电荷）、平方反比关系与方向判断（由 Q 的正负决定），并为任务三的叠加作准备。
+          <span class="exp">预期：E = 9.0×10³ N/C，方向由 Q 指向 P；换负电荷大小不变、方向相反；r 加倍则 E 变为 1/4（2.25×10³ N/C）。</span>
+        </td>
+      </tr>
+      <tr class="lv2">
+        <td>
+          <span class="q">6. 比较 E = F/q 与 E = kQ/r²：它们分别适用于什么电场？分别由什么决定？各属于什么性质的公式？</span>
+          <span class="follow"><b>追问：</b>这两个公式能不能互相替换使用？请各举一个“能用”和“不能用”的例子。</span>
+        </td>
+        <td class="intent">
+          完成对任务二第 8 题表格的口头核对，帮助学生形成“定义式—决定式”的清晰区分，突破“E 与 F 成正比”的错误迁移。
+          <span class="exp">预期：E = F/q 是比值定义式，适用于任何电场，E 由电场本身决定；E = kQ/r² 是决定式，只适用于真空中静止点电荷，E 由 Q 和 r 决定。</span>
+        </td>
+      </tr>
+
+      <!-- ================= 探究拓展 ================= -->
+      <tr class="lv3">
+        <td rowspan="3" style="text-align:center;vertical-align:middle;">
+          <span class="tag t3">探究拓展</span>
+        </td>
+        <td rowspan="3" class="stu">
+          预习任务单<strong>完成得好</strong>的同学：任务一全对、任务二完成，已尝试或完成任三（含叠加、轨迹辨析）。
+          <span class="cond">提问方式：要求说清“怎么想”而非只说答案，鼓励画图、上台板演并接受反向质疑。</span>
+        </td>
+        <td>
+          <span class="q">7. 两个等量异种点电荷 +Q、−Q 相距 2d，求连线中点 O 的场强大小和方向；若改为两个等量同种点电荷 +Q、+Q，O 点场强为多少？</span>
+          <span class="follow"><b>追问：</b>沿连线从 +Q 走到 −Q，场强大小如何变化？何处最强、何处最弱？</span>
+        </td>
+        <td class="intent">
+          在“点电荷场强 + 矢量叠加”上做迁移，明确“先分别求、再按矢量合成”的方法，并借异种/同种的对比凸显方向性。
+          <span class="exp">预期：异种时 E = 2kQ/d²，方向由 +Q 指向 −Q；同种时 E = 0；异种连线中点场强最小，越靠近电荷越强。</span>
+        </td>
+      </tr>
+      <tr class="lv3">
+        <td>
+          <span class="q">8. 有同学说“电场线就是带电粒子的运动轨迹”。你同意吗？请举一个反例说明；并想一想，什么条件下轨迹才可能与电场线重合？</span>
+          <span class="follow"><b>追问：</b>如果电场线是弯曲的，带电粒子能不能沿着它运动？</span>
+        </td>
+        <td class="intent">
+          深化对物理模型的理解：电场线描述的是场的性质，轨迹取决于初速度与合力，二者不能混同；训练用反例说理。
+          <span class="exp">预期：不同意；点电荷电场中带电粒子以垂直电场线方向的初速度射入时，做曲线运动且轨迹不沿电场线；只有初速度为零或沿直线电场线、且只受电场力时轨迹才可能沿电场线。</span>
+        </td>
+      </tr>
+      <tr class="lv3">
+        <td>
+          <span class="q">9. 两个电荷量不相等的同种点电荷，它们的连线上是否存在场强为零的点？如果有，在靠近哪一个电荷的一侧？该点放入电荷受力如何？</span>
+          <span class="follow"><b>追问：</b>电场线为什么不能相交？为什么不会有“电场强度为零但电场力不为零”的情形？</span>
+        </td>
+        <td class="intent">
+          用“合场强为零”的反向设问考查叠加思想的灵活运用，并通过电场线不相交的性质回归“切线方向唯一、场强方向唯一”的本质。
+          <span class="exp">预期：存在，在电荷量较小的一侧；该点 E = 0，放入电荷受力为零；电场线若相交，则交点处场强会有两个方向，与场强方向唯一矛盾。</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <strong>使用建议：</strong>
+    <ul>
+      <li><strong>课首 3 分钟巡视收单：</strong>只快速看任务一判断题正误与任务二是否落笔，按“空白多 / 半完成 / 全完成”把座位区临时划为三片，便于就近派题。</li>
+      <li><strong>同一层次连着问：</strong>基础巩固 3 题是一串“概念—定义—模型”的台阶；理解应用 3 题是“定义式用—决定式用—两式比较”的闭环；探究拓展 3 题由“叠加”到“模型”再到“零点”，难度递进。</li>
+      <li><strong>跨层追问统一全班：</strong>基础巩固层答完第 2 题后，把“E 由电场本身决定”这句话抛给全班齐答；理解应用层答完第 5 题后，让探究拓展层用一句话补充“为什么只适用点电荷”。</li>
+      <li><strong>保护分层体验：</strong>课上不出现“基础层/提高层”等显性称谓，用“这组问题先请你来”“下一问交给你”自然衔接；答错不追问到底，改为请同层同学补充。</li>
+      <li><strong>与疑问记录呼应：</strong>把学生任务单第 12 题的典型疑问板书在黑板一角，能在本表某一题处回应时，当场连线标注，增强预习与课中的呼应感。</li>
+    </ul>
+  </div>
+
+  <div class="print-tip">—— 课中分层提问设计结束 ——</div>
+</div>
+
+</body>
+</html>
