@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相互作用与库仑定律 · 高频错题诊断与分层变型</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #eef2f7 0%, #dbe4f0 100%);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: #1e293b;
+    padding: 32px 16px;
+    line-height: 1.65;
+  }
+  .poster {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    color: #fff;
+    padding: 28px 36px;
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header p {
+    font-size: 13.5px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  /* Content */
+  .content { padding: 28px 36px 36px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .section-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .icon-diag { background: #ef4444; }
+  .icon-base { background: #10b981; }
+  .icon-up { background: #f59e0b; }
+  .icon-pro { background: #8b5cf6; }
+
+  /* Error Analysis Cards */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .diag-card {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #ef4444;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .diag-card h3 {
+    font-size: 15px;
+    color: #991b1b;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .diag-card ul {
+    padding-left: 18px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .diag-card li { margin-bottom: 4px; }
+  .diag-card li:last-child { margin-bottom: 0; }
+  .highlight {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Tier Badge */
+  .tier-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 18px 0 12px;
+  }
+  .tier-base { background: #d1fae5; color: #065f46; }
+  .tier-up { background: #fef3c7; color: #92400e; }
+  .tier-pro { background: #ede9fe; color: #5b21b6; }
+
+  /* Question Card */
+  .q-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .q-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-title .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .q-body {
+    font-size: 14.5px;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px 16px;
+    margin: 8px 0 4px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .answer-box {
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .answer-line {
+    color: #1d4ed8;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .explain {
+    color: #334155;
+    font-size: 13.8px;
+  }
+  /* Math formatting */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.88em;
+    line-height: 1.15;
+    margin: 0 2px;
+  }
+  .frac .top { border-bottom: 1px solid #334155; padding: 0 3px; }
+  .frac .bot { padding: 0 3px; }
+  .sqrt {
+    border-top: 1px solid #334155;
+    padding: 0 2px;
+    margin-left: -1px;
+  }
+  .footnote {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-tag">高中物理 · 静电场专题讲义</div>
+    <h1>《相互作用与库仑定律》高频错题诊断与分层变型训练</h1>
+    <p>错因精准剖析 · 分层梯度变型 · 严谨解析与标准答案</p>
+  </div>
+
+  <div class="content">
+    <!-- Section 1: Error Analysis -->
+    <div class="section-title">
+      <span class="icon icon-diag">1</span>
+      高频错题简要错因分析
+    </div>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <h3>第23题：三电荷平衡条件与电荷量比较</h3>
+        <ul>
+          <li><span class="highlight">错因1（符号判断错误）：</span>忽略“三点共线、两同夹异”的受力平衡规律，误认为两个自由电荷必定同号（误选A）或忽略第三个电荷的位置影响。</li>
+          <li><span class="highlight">错因2（混淆库仑力与电荷量绝对值）：</span>仅凭直觉认为端电荷绝对值一定大于中间电荷（误选C/D），忽略库仑力反比于距离平方，两自由电荷的绝对值大小关系取决于它们到第三电荷的距离比例，无法仅凭平衡无条件确定。</li>
+        </ul>
+      </div>
+
+      <div class="diag-card">
+        <h3>第24题：多体自由带电小球平衡可能性</h3>
+        <ul>
+          <li><span class="highlight">错因1（忽略内力系整体特性）：</span>三个自由小球组成的系统内力矢量和恒为零；若其中两球平衡，第三球必自动平衡，故“恰好两球平衡”不可能（B错）。</li>
+          <li><span class="highlight">错因2（对全平衡与单球平衡认识不全）：</span>满足“两同夹异、两大夹小、近小远大”时三球可全平衡（A对）；若中间球被两端等大吸引而平衡，两端球受向外净力不平衡，则仅中间一球平衡也可实现（C对）。</li>
+        </ul>
+      </div>
+
+      <div class="diag-card">
+        <h3>第25题：双悬线带电小球平衡</h3>
+        <ul>
+          <li><span class="highlight">错因1（误认电荷量决定夹角）：</span>忽略两球间库仑力是作用力与反作用力，大小恒相等（与 q<sub>1</sub>、q<sub>2</sub> 谁大谁小无关），故A、B错。</li>
+          <li><span class="highlight">错因2（力的分解列式不清）：</span>未写出 tanθ = F<sub>库</sub>/(mg)，导致未能得出“质量越小、夹角越大”的结论（C、D正确）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 2: Variant Questions -->
+    <div class="section-title">
+      <span class="icon icon-base">2</span>
+      同类分层变型题（含标准答案与解析）
+    </div>
+
+    <!-- Tier 1 -->
+    <div class="tier-header tier-base">● 基础巩固层</div>
+
+    <div class="q-card">
+      <div class="q-title">
+        <span>变型 1（对应第23题 · 三电荷平衡定量）</span>
+        <span class="tag">自由度平衡 · 定量计算</span>
+      </div>
+      <div class="q-body">
+        在真空中同一直线上放置三个点电荷，A、B两自由点电荷带电量分别为 Q<sub>1</sub> = +8 μC、Q<sub>2</sub> = +2 μC，相距 L = 0.6 m。若在C点放入第三个点电荷 Q<sub>3</sub> 使三者均处于平衡状态，则：<br>
+        （1）Q<sub>3</sub> 应放在 A、B 连线上的何处？<br>
+        （2）Q<sub>3</sub> 的电性及电量大小是多少？
+      </div>
+      <div class="answer-box">
+        <div class="answer-line">【答案】（1）放在 A、B 之间距 Q<sub>2</sub> 为 0.2 m（距 Q<sub>1</sub> 为 0.4 m）处；（2）带负电，电量大小为 8/9 μC。</div>
+        <div class="explain">
+          <b>【解析】</b>由“两同夹异”知 Q<sub>3</sub> 在 A、B 之间且带负电；由“近小远大”知靠近电量较小的 Q<sub>2</sub>。<br>
+          设距 Q<sub>2</sub> 为 x，对 Q<sub>3</sub> 平衡：
+          <span class="frac"><span class="top">k Q<sub>1</sub>|Q<sub>3</sub>|</span><span class="bot">(L−x)<sup>2</sup></span></span>
+          =
+          <span class="frac"><span class="top">k Q<sub>2</sub>|Q<sub>3</sub>|</span><span class="bot">x<sup>2</sup></span></span>
+          ⇒ (L−x)/x = <span class="sqrt">Q<sub>1</sub>/Q<sub>2</sub></span> = 2 ⇒ x = L/3 = 0.2 m。<br>
+          对 Q<sub>2</sub> 平衡：
+          <span class="frac"><span class="top">k Q<sub>1</sub>Q<sub>2</sub></span><span class="bot">L<sup>2</sup></span></span>
+          =
+          <span class="frac"><span class="top">k|Q<sub>3</sub>|Q<sub>2</sub></span><span class="bot">x<sup>2</sup></span></span>
+          ⇒ |Q<sub>3</sub>| = (x/L)<sup>2</sup>Q<sub>1</sub> = (1/3)<sup>2</sup> × 8 = 8/9 μC。
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title">
+        <span>变型 2（对应第25题 · 悬线夹角与质量比）</span>
+        <span class="tag">双悬线 · 平衡比例</span>
+      </div>
+      <div class="q-body">
+        两个带电小球用绝缘细线悬挂于同一点，静止时恰处于同一水平面上，两悬线与竖直方向夹角分别为 θ<sub>1</sub> = 30°、θ<sub>2</sub> = 45°。若两球带电量任意，则两球质量之比 m<sub>1</sub> : m<sub>2</sub> 为（　　）
+        <div class="options">
+          <div>A. 1 : <span class="sqrt">3</span></div>
+          <div>B. <span class="sqrt">3</span> : 1</div>
+          <div>C. 1 : 1</div>
+          <div>D. <span class="sqrt">2</span> : <span class="sqrt">3</span></div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <div class="answer-line">【答案】B</div>
+        <div class="explain">
+          <b>【解析】</b>两球间库仑力大小相等，设为 F。对两球分别有 tanθ<sub>1</sub> = F/(m<sub>1</sub>g)，tanθ<sub>2</sub> = F/(m<sub>2</sub>g)。<br>
+          故 m<sub>1</sub>/m<sub>2</sub> = tanθ<sub>2</sub>/tanθ<sub>1</sub> = tan45°/tan30° = 1 / (√3/3) = √3 : 1。
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2 -->
+    <div class="tier-header tier-up">● 能力提升层</div>
+
+    <div class="q-card">
+      <div class="q-title">
+        <span>变型 3（对应第23题 · 仅两自由电荷平衡的符号与大小）</span>
+        <span class="tag">不等距 · 多体平衡</span>
+      </div>
+      <div class="q-body">
+        真空中同一直线上依次有 A、B、C 三点，AB = 0.2 m，BC = 0.4 m。在 C 点固定放置 Q<sub>3</sub> = +9 μC 的点电荷。若要使放在 A、B 两点的自由点电荷 Q<sub>1</sub>、Q<sub>2</sub> 均保持静止平衡，求 Q<sub>1</sub>、Q<sub>2</sub> 的电性及电量大小。
+      </div>
+      <div class="answer-box">
+        <div class="answer-line">【答案】Q<sub>1</sub> = +2.25 μC，Q<sub>2</sub> = −1 μC。</div>
+        <div class="explain">
+          <b>【解析】</b>对 A 处 Q<sub>1</sub>：B、C 均在 A 右侧，要平衡，B、C 对 A 的力必反向，故 Q<sub>2</sub> 与 Q<sub>3</sub> 异号，即 Q<sub>2</sub> &lt; 0。<br>
+          对 B 处 Q<sub>2</sub>：A 在左、C 在右，两侧力反向需 A、C 同号，即 Q<sub>1</sub> &gt; 0。<br>
+          由 A 平衡：
+          <span class="frac"><span class="top">k|Q<sub>1</sub>Q<sub>2</sub>|</span><span class="bot">AB<sup>2</sup></span></span>
+          =
+          <span class="frac"><span class="top">k|Q<sub>1</sub>Q<sub>3</sub>|</span><span class="bot">AC<sup>2</sup></span></span>
+          ⇒ |Q<sub>2</sub>| = (0.2/0.6)<sup>2</sup> × 9 = 1 μC，故 Q<sub>2</sub> = −1 μC。<br>
+          由 B 平衡：
+          <span class="frac"><span class="top">k|Q<sub>1</sub>Q<sub>2</sub>|</span><span class="bot">AB<sup>2</sup></span></span>
+          =
+          <span class="frac"><span class="top">k|Q<sub>2</sub>Q<sub>3</sub>|</span><span class="bot">BC<sup>2</sup></span></span>
+          ⇒ |Q<sub>1</sub>| = (0.2/0.4)<sup>2</sup> × 9 = 2.25 μC，故 Q<sub>1</sub> = +2.25 μC。
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title">
+        <span>变型 4（对应第24题 · 单球平衡与三球平衡的临界）</span>
+        <span class="tag">多选题 · 临界条件</span>
+      </div>
+      <div class="q-body">
+        三个带电小球 A、B、C 依次沿光滑绝缘水平直线排列，A、C 带电量均为 +Q，中间 B 带电量 −q，且位于 A、C 正中央（AB = BC = d）。若三球均可自由移动，则下列说法正确的是（多选）（　　）
+        <div class="options">
+          <div>A. 无论 q 取何值，B 球始终平衡</div>
+          <div>B. 当 q = Q/4 时，三个球同时平衡</div>
+          <div>C. 当 q ≠ Q/4 时，可能只有 B 球处于平衡状态</div>
+          <div>D. 可能存在恰好两个球同时平衡的状态</div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <div class="answer-line">【答案】ABC</div>
+        <div class="explain">
+          <b>【解析】</b>B 在中心受 A、C 等大反向吸引力，始终平衡，A对；对 A 受力：B 向内吸引力 kQq/d<sup>2</sup>，C 向外排斥力 kQ<sup>2</sup>/(2d)<sup>2</sup>。若 q = Q/4，两力相等，三球全平衡，B对；若 q ≠ Q/4，A、C 受净力不为零，但 B 仍平衡，C对；因系统内力矢量和为零，若两球平衡则第三球必平衡，故不可能恰有两球平衡，D错。
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 3 -->
+    <div class="tier-header tier-pro">● 综合拓展层</div>
+
+    <div class="q-card">
+      <div class="q-title">
+        <span>变型 5（对应第25题 · 同水平面与悬线长度综合）</span>
+        <span class="tag">多选题 · 综合拓展</span>
+      </div>
+      <div class="q-body">
+        两个带电小球从同一点用两根绝缘细线悬挂，静止时两球恰好处在同一水平面上，两悬线与竖直方向夹角分别为 θ<sub>1</sub> = 30°、θ<sub>2</sub> = 45°。若悬线长度分别为 L<sub>1</sub>、L<sub>2</sub>，两球质量分别为 m<sub>1</sub>、m<sub>2</sub>，则（多选）（　　）
+        <div class="options">
+          <div>A. 悬线长度之比为 L<sub>1</sub> : L<sub>2</sub> = <span class="sqrt">2</span> : <span class="sqrt">3</span></div>
+          <div>B. 两球质量之比为 m<sub>1</sub> : m<sub>2</sub> = <span class="sqrt">3</span> : 1</div>
+          <div>C. 若两球带电量变为原来的2倍，重新平衡后两球仍可能处于同一水平面</div>
+          <div>D. 若两球质量互换，重新平衡后两球不可能处于同一水平面</div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <div class="answer-line">【答案】ABD</div>
+        <div class="explain">
+          <b>【解析】</b>同一水平面意味着悬点到球竖直高度相等：L<sub>1</sub>cos30° = L<sub>2</sub>cos45° ⇒ L<sub>1</sub>/L<sub>2</sub> = cos45°/cos30° = √2/√3，A对。<br>
+          由 tanθ = F/(mg) 得 m<sub>1</sub>/m<sub>2</sub> = tan45°/tan30° = √3 : 1，B对。<br>
+          若电量均变2倍，库仑力增大，在质量不变时若要平衡需 tanθ 增大，两角均变大；而固定线长条件要求 cosθ<sub>1</sub>′/cosθ<sub>2</sub>′ = L<sub>2</sub>/L<sub>1</sub>，且 tanθ<sub>1</sub>′/tanθ<sub>2</sub>′ = m<sub>2</sub>/m<sub>1</sub> = 1/√3，联立推出 sinθ<sub>1</sub>′/sinθ<sub>2</sub>′ = √2/√3 与 cos 比值矛盾，故不可能同水平，C错。<br>
+          质量互换后 tanθ<sub>1</sub>′/tanθ<sub>2</sub>′ 变为 √3，与固定线长几何条件同样矛盾，不可能同水平面，D对。
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      相互作用与库仑定律 · 错题诊断与变型训练 | 严谨校验版
+    </div>
+  </div>
+</div>
+</body>
+</html>
