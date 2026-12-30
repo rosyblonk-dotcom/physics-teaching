@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课前预习任务单：电荷的相互作用 库仑定律</title>
+<style>
+  :root{
+    --main:#1f4e79;
+    --light:#eaf2fb;
+    --line:#b7cde6;
+    --accent:#d97706;
+    --green:#0f766e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:18px;
+    background:#f4f7fb;
+    color:#1f2937;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;
+    line-height:1.75;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px 28px 30px;
+    box-shadow:0 4px 16px rgba(31,78,121,.08);
+  }
+  header{
+    text-align:center;
+    border-bottom:3px double var(--main);
+    padding-bottom:12px;
+    margin-bottom:14px;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:23px;
+    color:var(--main);
+    letter-spacing:1px;
+  }
+  header .sub{
+    font-size:14px;
+    color:#4b5563;
+  }
+  .info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    font-size:14px;
+    background:var(--light);
+    border:1px dashed var(--line);
+    border-radius:8px;
+    padding:8px 12px;
+    margin:10px 0 14px;
+  }
+  .info span{white-space:nowrap;}
+  h2{
+    font-size:17px;
+    color:var(--main);
+    margin:18px 0 8px;
+    padding-left:10px;
+    border-left:6px solid var(--main);
+  }
+  h3{
+    font-size:15px;
+    color:#0f3d63;
+    margin:12px 0 6px;
+  }
+  .task{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 14px 14px;
+    margin:10px 0;
+    background:#fff;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    color:#fff;
+    background:var(--main);
+    border-radius:999px;
+    padding:2px 10px;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  .tag.middle{background:var(--green);}
+  .tag.optional{background:var(--accent);}
+  .blank{
+    display:inline-block;
+    min-width:80px;
+    border-bottom:1px solid #374151;
+    height:1.2em;
+  }
+  .blank.long{min-width:170px;}
+  .blank.short{min-width:48px;}
+  .box{
+    border:1px solid #9ca3af;
+    border-radius:6px;
+    min-height:90px;
+    padding:8px;
+    margin:8px 0;
+    background:#fff;
+  }
+  .box.small{min-height:62px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 10px;
+    font-size:14px;
+  }
+  th,td{
+    border:1px solid #9db4cc;
+    padding:6px 8px;
+    vertical-align:middle;
+    text-align:center;
+  }
+  th{
+    background:var(--light);
+    color:#123b5d;
+  }
+  td.left{text-align:left;}
+  .check{
+    display:inline-block;
+    width:14px;
+    height:14px;
+    border:1px solid #374151;
+    margin-right:5px;
+    vertical-align:-2px;
+  }
+  .question{
+    margin:7px 0;
+    padding:7px 10px;
+    background:#f9fbff;
+    border:1px dashed #c7d7ea;
+    border-radius:6px;
+  }
+  details.answer{
+    margin-top:22px;
+    border:2px solid var(--main);
+    border-radius:10px;
+    padding:10px 14px;
+    background:#f8fbff;
+  }
+  details.answer summary{
+    cursor:pointer;
+    font-weight:700;
+    color:var(--main);
+    font-size:17px;
+    padding:4px 0;
+  }
+  details.answer h3{
+    color:var(--main);
+    border-bottom:1px solid var(--line);
+    padding-bottom:3px;
+  }
+  .answer-note{
+    color:#6b7280;
+    font-size:13px;
+  }
+  .formula{
+    font-family:"Times New Roman",Cambria,serif;
+    font-size:16px;
+    white-space:nowrap;
+  }
+  .footer{
+    margin-top:16px;
+    font-size:13px;
+    color:#6b7280;
+    text-align:right;
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    .page{box-shadow:none;border:none;padding:10mm 12mm;}
+    details.answer{break-before:page;}
+    details.answer[open] summary{display:block;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>学生课前预习任务单</h1>
+  <div class="sub">
+    沪科版 高中物理 必修第三册 · 第九章 静电场 · 第二节《电荷的相互作用 库仑定律》第1课时<br>
+    主题：点电荷模型、库仑定律及其适用条件、库仑扭秤实验思想
+  </div>
+</header>
+
+<div class="info">
+  <span>班级：____________</span>
+  <span>姓名：____________</span>
+  <span>学号：____________</span>
+  <span>预习日期：____月____日</span>
+  <span>建议用时：20～25分钟</span>
+  <span>先独立完成，再对照参考答案</span>
+</div>
+
+<section class="task">
+  <h2>任务一：基础通关 <span class="tag">必做</span></h2>
+
+  <h3>1. 基础填空</h3>
+  <div class="question">
+    （1）当带电体的 <span class="blank"></span>、<span class="blank"></span> 和电荷分布对相互作用力的影响可以忽略时，可把带电体看成带有电荷的点，叫做 <span class="blank"></span>，它是 <span class="blank"></span> 模型。
+  </div>
+  <div class="question">
+    （2）库仑定律：真空中两个静止 <span class="blank"></span> 之间的相互作用力，大小跟它们的电荷量的 <span class="blank long"></span> 成正比，跟它们 <span class="blank long"></span> 的二次方成反比，作用力的方向在 <span class="blank long"></span> 上。
+  </div>
+  <div class="question">
+    （3）库仑定律表达式为 <span class="blank long"></span>；式中 k 叫 <span class="blank"></span>，<span class="formula">k=__________ N·m²/C²</span>。计算力的大小时，Q₁、Q₂ 取 <span class="blank"></span>；方向由 <span class="blank long"></span> 判断。
+  </div>
+  <div class="question">
+    （4）两个完全相同的金属球带同种电荷 Q₁、Q₂，接触后各带 <span class="blank long"></span>；若带异种电荷，接触后先 <span class="blank"></span> 再 <span class="blank"></span>，各带 <span class="blank long"></span>。
+  </div>
+
+  <h3>2. 迷思判断（正确打“√”，错误打“×”）</h3>
+  <table>
+    <tr><th style="width:82%;">判断内容</th><th>判断</th></tr>
+    <tr><td class="left">A. 体积很小的带电体一定可以看成点电荷。</td><td>（　　）</td></tr>
+    <tr><td class="left">B. 由 <span class="formula">F=kQ₁Q₂/r²</span> 可知，当 r→0 时，F→∞。</td><td>（　　）</td></tr>
+    <tr><td class="left">C. 库仑定律适用于真空中两个静止点电荷之间的相互作用。</td><td>（　　）</td></tr>
+    <tr><td class="left">D. 两个点电荷间的库仑力总是大小相等、方向相反，与两电荷电荷量是否相等无关。</td><td>（　　）</td></tr>
+    <tr><td class="left">E. 两个完全相同的金属球接触后，电荷量一定各为原来的一半。</td><td>（　　）</td></tr>
+    <tr><td class="left">F. 异种点电荷间的库仑力方向沿两电荷连线，且相互吸引。</td><td>（　　）</td></tr>
+  </table>
+
+  <h3>3. 基础计算</h3>
+  <div class="question">
+    真空中两个点电荷 <span class="formula">q₁=+2.0×10⁻⁸ C</span>、<span class="formula">q₂=−3.0×10⁻⁸ C</span>，相距 <span class="formula">r=0.10 m</span>，已知 <span class="formula">k=9.0×10⁹ N·m²/C²</span>。求它们之间库仑力的大小，并说明 q₁、q₂ 各自所受库仑力的方向。
+    <div class="box small">解：</div>
+  </div>
+</section>
+
+<section class="task">
+  <h2>任务二：理解与应用 <span class="tag middle">建议完成</span></h2>
+
+  <div class="question">
+    （1）氢原子中质子与电子间的距离约为 <span class="formula">r=5.3×10⁻¹¹ m</span>，质子直径约为 <span class="formula">10⁻¹⁵ m</span> 量级。能否把质子和电子看成点电荷？请说明理由。
+    <div class="box small">答：</div>
+  </div>
+
+  <div class="question">
+    （2）有三个完全相同的金属小球 A、B、C。A 带 <span class="formula">+Q</span>，B 带 <span class="formula">−Q</span>，C 不带电。先让 A 与 C 接触，再让 B 与 C 接触，然后移走 C。求 A、B 最终的电荷量；若此时 A、B 相距 r，求 A、B 间库仑力的大小和方向。
+    <div class="box">解：</div>
+  </div>
+
+  <div class="question">
+    （3）库仑扭秤实验中，弹性扭丝的扭转角 θ 与库仑力 F 成 <span class="blank short"></span>；为改变电荷量，库仑利用两个相同金属球接触后电荷 <span class="blank long"></span> 的原理，把电荷量分为 <span class="formula">q/2、q/4、q/8……</span>。这体现了 <span class="blank"></span> 和 <span class="blank"></span> 的思想方法。
+  </div>
+</section>
+
+<section class="task">
+  <h2>任务三：拓展选做 <span class="tag optional">学有余力</span></h2>
+
+  <div class="question">
+    （1）真空中 x 轴上有两个点电荷：<span class="formula">q₁=+4.0×10⁻⁹ C</span> 位于 <span class="formula">x=0</span>；<span class="formula">q₂=−2.0×10⁻⁹ C</span> 位于 <span class="formula">x=0.30 m</span>。在 <span class="formula">x=0.10 m</span> 处放一个 <span class="formula">q₃=+1.0×10⁻⁹ C</span> 的点电荷。求 q₃ 所受合力的大小和方向。
+    <div class="box small">解：</div>
+  </div>
+
+  <div class="question">
+    （2）两个固定点电荷 <span class="formula">+4Q</span> 和 <span class="formula">+Q</span> 相距 L。若在它们连线上放入第三个点电荷 q，使 q 自身平衡，求 q 的位置，并说明 q 的电性是否有限制。
+    <div class="box small">推导：</div>
+  </div>
+</section>
+
+<section class="task">
+  <h2>预习自评与疑问</h2>
+  <p>
+    <span class="check"></span>我知道点电荷是理想化模型及条件。<br>
+    <span class="check"></span>我能写出库仑定律表达式、常量和适用条件。<br>
+    <span class="check"></span>我能用“同种相斥、异种相吸”判断库仑力方向，并进行简单计算。<br>
+    <span class="check"></span>我能说出扭秤实验的放大和电荷均分思想。
+  </p>
+  <p><b>我的疑问（至少写1条）：</b></p>
+  <div class="box small"></div>
+</section>
+
+<details class="answer">
+  <summary>参考答案（先独立完成，再展开自评）</summary>
+  <p class="answer-note">说明：计算库仑力大小时，电荷量取绝对值；方向根据“同种相斥、异种相吸”判断。r 为两个点电荷间的距离。</p>
+
+  <h3>任务一参考答案</h3>
+
+  <p><b>1. 基础填空</b></p>
+  <p>（1）形状；大小；点电荷；理想化。</p>
+  <p>（2）点电荷；乘积；距离；它们连线。</p>
+  <p>（3）<span class="formula">F=kQ₁Q₂/r²</span>；静电力常量；<span class="formula">9.0×10⁹</span>；绝对值；同种相斥、异种相吸。</p>
+  <p>（4）<span class="formula">(Q₁+Q₂)/2</span>；中和；平分；<span class="formula">|Q₁−Q₂|/2</span>。</p>
+
+  <p><b>2. 迷思判断</b></p>
+  <p>A×；B×；C√；D√；E×；F√。</p>
+  <p>简析：A 中点电荷不是“体积小”，而是形状、大小和电荷分布的影响可忽略；B 中 r→0 时点电荷模型和库仑定律条件被破坏，不能得出 F→∞；E 中异种电荷接触要先中和再平分。</p>
+
+  <p><b>3. 基础计算</b></p>
+  <p><span class="formula">F=k|q₁||q₂|/r²</span></p>
+  <p><span class="formula">=9.0×10⁹×2.0×10⁻⁸×3.0×10⁻⁸/(0.10)² N</span></p>
+  <p><span class="formula">=5.4×10⁻⁴ N</span>。</p>
+  <p>两电荷异号，相互吸引。q₁ 所受库仑力方向指向 q₂；q₂ 所受库仑力方向指向 q₁。</p>
+
+  <h3>任务二参考答案</h3>
+
+  <p><b>（1）点电荷模型理解</b></p>
+  <p>能。质子与电子间距离约 <span class="formula">5.3×10⁻¹¹ m</span>，远大于质子直径 <span class="formula">10⁻¹⁵ m</span> 量级，质子、电子的形状、大小和电荷分布对相互作用力的影响可以忽略，因此可把它们看成点电荷。</p>
+
+  <p><b>（2）接触起电与库仑力</b></p>
+  <p>A 与 C 接触：A、C 各带 <span class="formula">+Q/2</span>。</p>
+  <p>B 与 C 接触：总电荷为 <span class="formula">−Q+Q/2=−Q/2</span>，接触后 B、C 各带 <span class="formula">−Q/4</span>。</p>
+  <p>移走 C 后：A 带 <span class="formula">+Q/2</span>，B 带 <span class="formula">−Q/4</span>。</p>
+  <p>A、B 异号，相互吸引，库仑力大小</p>
+  <p><span class="formula">F=k(Q/2)(Q/4)/r²=kQ²/(8r²)</span>。</p>
+
+  <p><b>（3）实验思想</b></p>
+  <p>正比；等量分配（平分）；微小量放大；电荷均分。</p>
+
+  <h3>任务三参考答案</h3>
+
+  <p><b>（1）同一直线上库仑力合成</b></p>
+  <p>q₁ 对 q₃：<span class="formula">F₁₃=k×4.0×10⁻⁹×1.0×10⁻⁹/(0.10)²=3.6×10⁻⁶ N</span>，方向向右（同种相斥）。</p>
+  <p>q₂ 对 q₃：<span class="formula">F₂₃=k×2.0×10⁻⁹×1.0×10⁻⁹/(0.20)²=4.5×10⁻⁷ N</span>，方向向右（异种相吸）。</p>
+  <p>两力同向，合力 <span class="formula">F=3.6×10⁻⁶+4.5×10⁻⁷=4.05×10⁻⁶ N</span>，方向向右。</p>
+
+  <p><b>（2）三点平衡位置</b></p>
+  <p>设 q 在 +4Q 与 +Q 之间，距 +4Q 为 x，则距 +Q 为 <span class="formula">L−x</span>。q 自身平衡时：</p>
+  <p><span class="formula">k·4Q·|q|/x²=k·Q·|q|/(L−x)²</span>，</p>
+  <p>得 <span class="formula">2/x=1/(L−x)</span>，解得 <span class="formula">x=2L/3</span>。</p>
+  <p>所以 q 位于 +4Q 与 +Q 之间，距 +4Q 为 <span class="formula">2L/3</span>，距 +Q 为 <span class="formula">L/3</span>。仅要求 q 自身平衡时，q 的电性不受限制（非零即可）。</p>
+</details>
+
+<div class="footer">
+  预习任务单 · 沪科版必修第三册第九章第二节《电荷的相互作用 库仑定律》
+</div>
+
+</div>
+</body>
+</html>
