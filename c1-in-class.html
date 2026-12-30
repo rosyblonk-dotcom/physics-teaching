@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库仑定律 · 交互实验室</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#eef2f7;color:#0f172a;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);color:#fff;padding:22px 28px}
+header h1{font-size:22px;font-weight:700;letter-spacing:.5px}
+header .sub{font-size:13px;opacity:.82;margin-top:2px}
+#tabs{display:flex;gap:8px;padding:12px 28px;background:#fff;border-bottom:1px solid #dbe3ec;overflow-x:auto;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+#tabs button{flex:0 0 auto;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit;white-space:nowrap}
+#tabs button:hover{background:#e2e8f0}
+#tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.95fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px rgba(15,23,42,.07);border:1px solid #e8eef5}
+canvas{display:block;border-radius:10px;margin:0 auto}
+.card h3{font-size:16px;margin-bottom:12px;color:#1e3a8a;display:flex;align-items:center;gap:6px}
+.card h3::before{content:"";width:4px;height:16px;border-radius:2px;background:#3b82f6}
+.ctrl{margin-bottom:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:6px}
+.ctrl .val{font-weight:700;color:#2563eb;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#dbeafe;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 2px 6px rgba(37,99,235,.45);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;cursor:pointer}
+.toggle{width:100%;padding:9px 14px;border-radius:9px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.18s}
+.toggle:hover{filter:brightness(.97)}
+.toggle.neg{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.readout{display:grid;gap:8px;margin-top:14px}
+.ro-item{display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;border-radius:8px;padding:8px 12px;font-size:13px;color:#475569}
+.ro-item b{font-size:15px;color:#1e40af;font-variant-numeric:tabular-nums}
+.hint{font-size:12.5px;color:#64748b;margin-top:14px;background:#f8fafc;border-left:3px solid #93c5fd;padding:9px 11px;border-radius:0 6px 6px 0}
+.formula{font-size:13px;color:#1e40af;background:#eff6ff;border-radius:8px;padding:9px 12px;margin-top:12px;font-variant-numeric:tabular-nums;word-break:break-all}
+.ctrl-inline{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:13px;color:#475569}
+.ctrl-inline input[type=number]{width:100%;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-family:inherit;color:#0f172a;background:#f8fafc;outline:none;transition:.15s}
+.ctrl-inline input[type=number]:focus{border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btns button,.btn{flex:1;padding:9px 12px;border-radius:9px;border:none;background:#2563eb;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.18s}
+.btns button:hover,.btn:hover{background:#1d4ed8}
+.btn.ghost{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.btn.ghost:hover{background:#e2e8f0}
+.btn.full{width:100%;margin-top:12px}
+.note{font-size:12.5px;color:#64748b;margin-top:10px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:#dbeafe;color:#1e40af;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>电荷的相互作用 · 库仑定律</h1>
+  <div class="sub">沪科版 物理 必修第三册 · 第九章 静电场 · 第二节</div>
+</header>
+
+<nav id="tabs">
+  <button class="active" data-tab="1">① 定性探究</button>
+  <button data-tab="2">② 库仑扭秤</button>
+  <button data-tab="3">③ 库仑定律计算</button>
+  <button data-tab="4">④ 电荷均分</button>
+</nav>
+
+<main>
+  <section class="panel active" id="panel1">
+    <div class="grid">
+      <div class="card">
+        <h3>同号电荷的相互排斥 <span class="tag">定性实验</span></h3>
+        <canvas id="c1"></canvas>
+      </div>
+      <div class="card">
+        <h3>调节参数</h3>
+        <div class="ctrl">
+          <label>电荷量 q₁（固定带电体 M）<span class="val" id="v-q1">5.0 nC</span></label>
+          <input type="range" id="s-q1" min="1" max="10" step="0.5" value="5">
+        </div>
+        <div class="ctrl">
+          <label>电荷量 q₂（悬挂小球）<span class="val" id="v-q2">5.0 nC</span></label>
+          <input type="range" id="s-q2" min="1" max="10" step="0.5" value="5">
+        </div>
+        <div class="ctrl">
+          <label>两电荷间距离 r<span class="val" id="v-r1">10.0 cm</span></label>
+          <input type="range" id="s-r1" min="4" max="20" step="0.5" value="10">
+        </div>
+        <div class="ctrl">
+          <label>电荷电性</label>
+          <button id="btn-sign" class="toggle">同号 · 相互排斥</button>
+        </div>
+        <div class="readout">
+          <div class="ro-item"><span>静电力 F</span><b id="out-F">—</b></div>
+          <div class="ro-item"><span>悬线偏角 θ</span><b id="out-th">—</b></div>
+        </div>
+        <p class="hint">偏角 θ 越大，说明小球受到的静电力越大。这里取小球质量 m = 0.1 g，由 tanθ = F / (mg) 决定偏角。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel2">
+    <div class="grid">
+      <div class="card">
+        <h3>库仑扭秤（俯视图） <span class="tag">历史实验</span></h3>
+        <canvas id="c2"></canvas>
+      </div>
+      <div class="card">
+        <h3>改变距离，观察扭转角</h3>
+        <div class="ctrl">
+          <label>两球距离 r<span class="val" id="v-r2">36 刻度</span></label>
+          <input type="range" id="s-r2" min="18" max="72" step="1" value="36">
+        </div>
+        <div class="readout">
+          <div class="ro-item"><span>扭转角 θ</span><b id="out-t2">—</b></div>
+          <div class="ro-item"><span>r²（刻度²）</span><b id="out-r2sq">—</b></div>
+          <div class="ro-item"><span>θ · r²</span><b id="out-const">—</b></div>
+        </div>
+        <p class="hint">无论如何改变距离，<b>θ · r² 始终等于同一个常数</b>。由于扭丝扭转角 θ 与扭转力 F 成正比，所以 <b>F ∝ 1/r²</b>。</p>
+        <p class="note">📜 库仑正是用类比的科学方法，从万有引力规律猜想静电力也与距离的二次方成反比，再用扭秤实验加以验证。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel3">
+    <div class="grid">
+      <div class="card">
+        <h3>两个点电荷的相互作用 <span class="tag">定量计算</span></h3>
+        <canvas id="c3"></canvas>
+      </div>
+      <div class="card">
+        <h3>库仑定律计算器</h3>
+        <div class="ctrl-inline">
+          <label>q₁ (nC)</label><input type="number" id="i-q1" value="4" step="0.5">
+          <label>q₂ (nC)</label><input type="number" id="i-q2" value="-2" step="0.5">
+          <label>r (cm)</label><input type="number" id="i-r" value="10" step="0.5">
+        </div>
+        <div class="readout">
+          <div class="ro-item"><span>库仑力大小 F</span><b id="out-F3">—</b></div>
+          <div class="ro-item"><span>相互作用方向</span><b id="out-dir3">—</b></div>
+        </div>
+        <div class="formula" id="steps3">F = k·|q₁q₂| / r²</div>
+        <button class="btn full" id="btn-demo3">载入课本示例 1</button>
+        <p class="hint">式中 k = 9×10⁹ N·m²/C²。计算时电荷量取绝对值，方向由「同号相斥、异号相吸」直接判断。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel4">
+    <div class="grid">
+      <div class="card">
+        <h3>相同金属球的电荷均分 <span class="tag">库仑的巧妙方法</span></h3>
+        <canvas id="c4"></canvas>
+      </div>
+      <div class="card">
+        <h3>把电荷量一次次对半分</h3>
+        <div class="ctrl">
+          <label>球 A 的初始电荷量<span class="val" id="v-q4">8 nC</span></label>
+          <input type="range" id="s-q4" min="2" max="16" step="1" value="8">
+        </div>
+        <div class="btns">
+          <button id="btn-touch4">接触并分开</button>
+          <button id="btn-reset4" class="btn ghost">重置</button>
+        </div>
+        <div class="readout">
+          <div class="ro-item"><span>球 A 电荷量</span><b id="out-qA">—</b></div>
+          <div class="ro-item"><span>球 B 电荷量</span><b id="out-qB">—</b></div>
+        </div>
+        <p class="hint">两个<b>完全相同</b>的金属球接触后再分开，电荷量会<b>平均分配</b>。库仑用这个方法把电荷量依次变为 q/2、q/4、q/8……从而研究 F 与电荷量的关系。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+var K = 9e9;
+var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sup(n){ return String(n).split('').map(function(c){return SUP[c]||c;}).join(''); }
+function sci(x, d){
+  d = d===undefined ? 2 : d;
+  if(!isFinite(x)) return '—';
+  if(x === 0) return '0';
+  var e = Math.floor(Math.log10(Math.abs(x)));
+  var m = x / Math.pow(10, e);
+  if(Math.abs(m) >= 9.9995){ m /= 10; e += 1; }
+  if(e === 0) return m.toFixed(d);
+  return m.toFixed(d) + '×10' + sup(e);
+}
+function mkCtx(canvas, w, h){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width  = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width  = '100%';
+  canvas.style.maxWidth = w + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function drawArrow(ctx, x1, y1, x2, y2, color, lw, hl){
+  lw = lw || 2; hl = hl || 8;
+  var a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - hl * Math.cos(a - 0.42), y2 - hl * Math.sin(a - 0.42));
+  ctx.lineTo(x2 - hl * Math.cos(a + 0.42), y2 - hl * Math.sin(a + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+function drawCharge(ctx, x, y, r, sym, color){
+  var g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.38, r * 0.12, x, y, r * 1.15);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.28, color);
+  g.addColorStop(1, color);
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(15,23,42,.18)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold ' + Math.round(r * 1.15) + 'px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(sym, x, y + r * 0.06);
+}
+function clearBg(ctx, W, H){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+}
+
+var st = { q1:5, q2:5, r1:10, sign2:1, r2:36, q4:8 };
+
+var ctx1 = mkCtx(document.getElementById('c1'), 640, 400);
+
+function render1(){
+  var W = 640, H = 400, ctx = ctx1;
+  clearBg(ctx, W, H);
+  ctx.fillStyle = '#e8eef5'; ctx.fillRect(0, 356, W, 44);
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 356); ctx.lineTo(W, 356); ctx.stroke();
+
+  var P = { x: 430, y: 72 }, L = 165;
+  var r_cm = st.r1;
+  var r_px = 55 + (r_cm - 4) / 16 * 135;
+
+  var q1 = st.q1 * 1e-9, q2 = st.q2 * 1e-9;
+  var sign = st.sign2;
+  var F = K * Math.abs(q1 * q2) / Math.pow(r_cm / 100, 2);
+  var mg = 1e-4 * 9.8;
+  var th = Math.atan(F / mg);
+  th = Math.min(th, 1.0);
+  if(sign < 0) th = -th;
+
+  var bx = P.x + L * Math.sin(th);
+  var by = P.y + L * Math.cos(th);
+  var Mx = P.x - r_px;
+  var My = P.y + L;
+
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(600, 356); ctx.lineTo(600, 72); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(600, 72); ctx.lineTo(430, 72); ctx.stroke();
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath(); ctx.moveTo(588, 356); ctx.lineTo(612, 356); ctx.lineTo(606, 344); ctx.lineTo(594, 344); ctx.closePath(); ctx.fill();
+
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(Mx, 356); ctx.lineTo(Mx, My); ctx.stroke();
+
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(bx, by); ctx.stroke();
+
+  if(Math.abs(th) > 0.012){
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(P.x, P.y, 46, Math.PI / 2 - th, Math.PI / 2, th < 0);
+    ctx.stroke();
+  }
+
+  drawCharge(ctx, Mx, My, 18, '+', '#ef4444');
+  var ballColor = sign > 0 ? '#ef4444' : '#3b82f6';
+  drawCharge(ctx, bx, by, 13, sign > 0 ? '+' : '−', ballColor);
+
+  var dx = bx - Mx, dy = by - My;
+  var d = Math.hypot(dx, dy) || 1;
+  var ux = dx / d, uy = dy / d;
+  var dirF = sign > 0 ? 1 : -1;
+  var len = 20 + 88 * (F / 5.625e-4);
+  var rBall = 13;
+  var ax1 = bx + dirF * ux * rBall, ay1 = by + dirF * uy * rBall;
+  var ax2 = bx + dirF * ux * (rBall + len), ay2 = by + dirF * uy * (rBall + len);
+  drawArrow(ctx, ax1, ay1, ax2, ay2, '#f59e0b', 3, 9);
+  ctx.fillStyle = '#b45309'; ctx.font = 'bold 15px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('F', ax2 + dirF * ux * 16, ay2 + dirF * uy * 16);
+
+  var yD = 332;
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(Mx, My); ctx.lineTo(Mx, yD + 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(430, 237); ctx.lineTo(430, yD + 10); ctx.stroke();
+  ctx.setLineDash([]);
+  drawArrow(ctx, Mx, yD, 430, yD, '#64748b', 2, 7);
+  drawArrow(ctx, 430, yD, Mx, yD, '#64748b', 2, 7);
+  ctx.fillStyle = '#334155'; ctx.font = '14px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('r = ' + r_cm.toFixed(1) + ' cm', (Mx + 430) / 2, yD + 22);
+
+  ctx.fillStyle = '#475569'; ctx.font = '13px sans-serif';
+  ctx.fillText('M', Mx, My - 28);
+  ctx.fillText('小球', bx + 30 * (sign > 0 ? 1 : -1), by - 22);
+
+  document.getElementById('out-F').textContent = sci(F, 2) + ' N';
+  document.getElementById('out-th').textContent = (Math.abs(th) * 180 / Math.PI).toFixed(1) + '°';
+}
+
+var ctx2 = mkCtx(document.getElementById('c2'), 640, 420);
+
+function render2(){
+  var W = 640, H = 420, ctx = ctx2;
+  clearBg(ctx, W, H);
+  var cx = 350, cy = 215, R = 92;
+  var r_tick = st.r2;
+  var r_px = 60 + (r_tick - 18) / 54 * 125;
+  var thDeg = 46656 / (r_tick * r_tick);
+  var th = thDeg * Math.PI / 180;
+
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.stroke();
+
+  var aA = Math.PI + th, aB = th;
+  var ax = cx + R * Math.cos(aA), ay = cy + R * Math.sin(aA);
+  var bx = cx + R * Math.cos(aB), by = cy + R * Math.sin(aB);
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+
+  var Cx = cx - R - r_px, Cy = cy;
+
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(Cx, cy); ctx.lineTo(cx - R, cy); ctx.stroke();
+  ctx.setLineDash([]);
+  drawArrow(ctx, Cx, cy, cx - R, cy, '#64748b', 1.6, 6);
+  drawArrow(ctx, cx - R, cy, Cx, cy, '#64748b', 1.6, 6);
+  ctx.fillStyle = '#334155'; ctx.font = '13px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('r = ' + r_tick + ' 刻度', (Cx + cx - R) / 2, cy - 18);
+
+  drawCharge(ctx, ax, ay, 13, '+', '#ef4444');
+  drawCharge(ctx, bx, by, 13, '+', '#ef4444');
+  drawCharge(ctx, Cx, Cy, 15, '+', '#ef4444');
+
+  ctx.fillStyle = '#475569'; ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('A', ax + (ax > cx ? 22 : -22), ay + (ay > cy ? 20 : -20));
+  ctx.fillText('B', bx + (bx > cx ? 22 : -22), by + (by > cy ? 20 : -20));
+  ctx.fillText('C', Cx, Cy - 28);
+
+  ctx.fillStyle = '#1e40af'; ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('θ = ' + thDeg.toFixed(1) + '°', cx, cy + 34);
+
+  document.getElementById('out-t2').textContent = thDeg.toFixed(1) + '°';
+  document.getElementById('out-r2sq').textContent = (r_tick * r_tick);
+  document.getElementById('out-const').textContent = Math.round(thDeg * r_tick * r_tick);
+}
+
+var ctx3 = mkCtx(document.getElementById('c3'), 640, 320);
+
+function render3(){
+  var W = 640, H = 320, ctx = ctx3;
+  clearBg(ctx, W, H);
+
+  var q1n = parseFloat(document.getElementById('i-q1').value) || 0;
+  var q2n = parseFloat(document.getElementById('i-q2').value) || 0;
+  var rcm = parseFloat(document.getElementById('i-r').value) || 1;
+
+  var q1 = q1n * 1e-9, q2 = q2n * 1e-9;
+  var r = Math.max(rcm, 0.1) / 100;
+  var F = K * Math.abs(q1 * q2) / (r * r);
+  var repel = (q1n * q2n) > 0;
+
+  var x1 = 220, x2 = 440, y = 150;
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+  ctx.setLineDash([]);
+
+  drawArrow(ctx, x1, y + 78, x2, y + 78, '#94a3b8', 1.8, 7);
+  drawArrow(ctx, x2, y + 78, x1, y + 78, '#94a3b8', 1.8, 7);
+  ctx.fillStyle = '#334155'; ctx.font = '14px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('r = ' + rcm + ' cm', (x1 + x2) / 2, y + 98);
+
+  var c1 = q1n >= 0 ? '#ef4444' : '#3b82f6';
+  var c2 = q2n >= 0 ? '#ef4444' : '#3b82f6';
+  drawCharge(ctx, x1, y, 22, q1n >= 0 ? '+' : '−', c1);
+  drawCharge(ctx, x2, y, 22, q2n >= 0 ? '+' : '−', c2);
+
+  var fLen = 34;
+  var dir1 = repel ? -1 : 1;
+  var dir2 = repel ? 1 : -1;
+  drawArrow(ctx, x1 + dir1 * 24, y - 34, x1 + dir1 * (24 + fLen), y - 34, '#f59e0b', 3, 9);
+  drawArrow(ctx, x2 + dir2 * 24, y - 34, x2 + dir2 * (24 + fLen), y - 34, '#f59e0b', 3, 9);
+  ctx.fillStyle = '#b45309'; ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('F', x1 + dir1 * (24 + fLen + 16), y - 34);
+  ctx.fillText('F', x2 + dir2 * (24 + fLen + 16), y - 34);
+
+  ctx.fillStyle = '#475569'; ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('q₁ = ' + q1n + ' nC', x1, y + 44);
+  ctx.fillText('q₂ = ' + q2n + ' nC', x2, y + 44);
+
+  document.getElementById('out-F3').textContent = sci(F, 3) + ' N';
+  document.getElementById('out-dir3').textContent = repel ? '同号 → 相互排斥' : '异号 → 相互吸引';
+
+  var rStr = (rcm / 100).toFixed(2);
+  document.getElementById('steps3').innerHTML =
+    'F = k·|q₁q₂| / r²<br>' +
+    '= 9×10⁹ × (' + Math.abs(q1n) + '×10⁻⁹ × ' + Math.abs(q2n) + '×10⁻⁹) / (' + rStr + ')²<br>' +
+    '= <b>' + sci(F, 3) + ' N</b>';
+}
+
+var ctx4 = mkCtx(document.getElementById('c4'), 640, 340);
+var qA = 8, qB = 0;
+
+function render4(){
+  var W = 640, H = 340, ctx = ctx4;
+  clearBg(ctx, W, H);
+
+  var ax = 220, bx = 420, y = 130;
+  var R = 40;
+
+  drawCharge(ctx, ax, y, R, qA > 0 ? '+' : '0', qA > 0 ? '#ef4444' : '#cbd5e1');
+  drawCharge(ctx, bx, y, R, qB > 0 ? '+' : '0', qB > 0 ? '#ef4444' : '#cbd5e1');
+
+  ctx.fillStyle = '#475569'; ctx.font = 'bold 16px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('A', ax, y - R - 22);
+  ctx.fillText('B', bx, y - R - 22);
+
+  var barMax = 180;
+  var maxQ = 16;
+  var drawBar = function(x, val, label){
+    var w = Math.abs(val) / maxQ * barMax;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(x - barMax / 2, 230, barMax, 16);
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(x - barMax / 2, 230, w, 16);
+    ctx.fillStyle = '#1e293b'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText(label + ' = ' + val + ' nC', x, 268);
+  };
+  drawBar(ax, qA, 'q');
+  drawBar(bx, qB, 'q');
+
+  ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif';
+  ctx.fillText('完全相同 → 接触后电荷量平均分配', W / 2, 305);
+
+  document.getElementById('out-qA').textContent = qA + ' nC';
+  document.getElementById('out-qB').textContent = qB + ' nC';
+}
+
+var sQ1 = document.getElementById('s-q1');
+var sQ2 = document.getElementById('s-q2');
+var sR1 = document.getElementById('s-r1');
+sQ1.addEventListener('input', function(){
+  st.q1 = parseFloat(this.value);
+  document.getElementById('v-q1').textContent = st.q1.toFixed(1) + ' nC';
+  render1();
+});
+sQ2.addEventListener('input', function(){
+  st.q2 = parseFloat(this.value);
+  document.getElementById('v-q2').textContent = st.q2.toFixed(1) + ' nC';
+  render1();
+});
+sR1.addEventListener('input', function(){
+  st.r1 = parseFloat(this.value);
+  document.getElementById('v-r1').textContent = st.r1.toFixed(1) + ' cm';
+  render1();
+});
+document.getElementById('btn-sign').addEventListener('click', function(){
+  st.sign2 *= -1;
+  this.textContent = st.sign2 > 0 ? '同号 · 相互排斥' : '异号 · 相互吸引';
+  this.classList.toggle('neg', st.sign2 < 0);
+  render1();
+});
+
+document.getElementById('s-r2').addEventListener('input', function(){
+  st.r2 = parseInt(this.value, 10);
+  document.getElementById('v-r2').textContent = st.r2 + ' 刻度';
+  render2();
+});
+
+['i-q1', 'i-q2', 'i-r'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', render3);
+});
+document.getElementById('btn-demo3').addEventListener('click', function(){
+  document.getElementById('i-q1').value = 4;
+  document.getElementById('i-q2').value = -2;
+  document.getElementById('i-r').value = 10;
+  render3();
+});
+
+document.getElementById('s-q4').addEventListener('input', function(){
+  st.q4 = parseInt(this.value, 10);
+  document.getElementById('v-q4').textContent = st.q4 + ' nC';
+  qA = st.q4; qB = 0;
+  render4();
+});
+document.getElementById('btn-touch4').addEventListener('click', function(){
+  var avg = (qA + qB) / 2;
+  qA = avg; qB = avg;
+  render4();
+});
+document.getElementById('btn-reset4').addEventListener('click', function(){
+  qA = st.q4; qB = 0;
+  render4();
+});
+
+document.querySelectorAll('#tabs button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.remove('active'); });
+    this.classList.add('active');
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('panel' + this.dataset.tab).classList.add('active');
+    if(this.dataset.tab === '1') render1();
+    if(this.dataset.tab === '2') render2();
+    if(this.dataset.tab === '3') render3();
+    if(this.dataset.tab === '4') render4();
+  });
+});
+
+qA = st.q4; qB = 0;
+render1();
+render2();
+render3();
+render4();
+
+})();
+</script>
+</body>
+</html>
